@@ -1,0 +1,343 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		A00000000000000000000100 = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2660;
+				BuildIndependentTargetsInParallel = 1;
+				TargetAttributes = {
+					A00000000000000000001000 = { CreatedOnToolsVersion = 26.6;  };
+					A00000000000000000001001 = { CreatedOnToolsVersion = 26.6; TestTargetID = A00000000000000000001000; };
+					A00000000000000000001002 = { CreatedOnToolsVersion = 26.6; TestTargetID = A00000000000000000001000; };
+				};
+			};
+			buildConfigurationList = A00000000000000000002203;
+			developmentRegion = "zh-Hans";
+			knownRegions = ("zh-Hans", Base, en,);
+			mainGroup = A00000000000000000000200;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A00000000000000000000300;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A00000000000000000001000, A00000000000000000001001, A00000000000000000001002,);
+		};
+		A00000000000000000000200 = {
+			isa = PBXGroup;
+			children = (A00000000000000000000400, A00000000000000000000401, A00000000000000000000402, A00000000000000000000300,);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000300 = {
+			isa = PBXGroup;
+			children = (A00000000000000000000500, A00000000000000000000501, A00000000000000000000502,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A00000000000000000002003 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A00000000000000000002103 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A00000000000000000002203 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A00000000000000000002003, A00000000000000000002103,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000400 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GBFTool;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000500 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = GBFTool.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A00000000000000000001100 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000001200 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000001300 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000001000 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000002200;
+			buildPhases = (A00000000000000000001100, A00000000000000000001200, A00000000000000000001300,);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (A00000000000000000000400,);
+			name = GBFTool;
+			productName = GBFTool;
+			productReference = A00000000000000000000500;
+			productType = "com.apple.product-type.application";
+		};
+		A00000000000000000002000 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 0.2.4;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFTool;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Debug;
+		};
+		A00000000000000000002100 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 0.2.4;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFTool;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Release;
+		};
+		A00000000000000000002200 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A00000000000000000002000, A00000000000000000002100,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000401 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GBFToolTests;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000501 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = GBFToolTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A00000000000000000000601 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000000000000000000100;
+			proxyType = 1;
+			remoteGlobalIDString = A00000000000000000001000;
+			remoteInfo = GBFTool;
+		};
+		A00000000000000000000701 = {
+			isa = PBXTargetDependency;
+			target = A00000000000000000001000;
+			targetProxy = A00000000000000000000601;
+		};
+		A00000000000000000001101 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000001201 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000001301 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000001001 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000002201;
+			buildPhases = (A00000000000000000001101, A00000000000000000001201, A00000000000000000001301,);
+			buildRules = ();
+			dependencies = (A00000000000000000000701,);
+			fileSystemSynchronizedGroups = (A00000000000000000000401,);
+			name = GBFToolTests;
+			productName = GBFToolTests;
+			productReference = A00000000000000000000501;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A00000000000000000002001 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 0.2.4;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFToolTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GBFTool.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GBFTool";
+			};
+			name = Debug;
+		};
+		A00000000000000000002101 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 0.2.4;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFToolTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GBFTool.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GBFTool";
+			};
+			name = Release;
+		};
+		A00000000000000000002201 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A00000000000000000002001, A00000000000000000002101,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000402 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GBFToolUITests;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000502 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = GBFToolUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A00000000000000000000602 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000000000000000000100;
+			proxyType = 1;
+			remoteGlobalIDString = A00000000000000000001000;
+			remoteInfo = GBFTool;
+		};
+		A00000000000000000000702 = {
+			isa = PBXTargetDependency;
+			target = A00000000000000000001000;
+			targetProxy = A00000000000000000000602;
+		};
+		A00000000000000000001102 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000001202 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000001302 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000001002 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000002202;
+			buildPhases = (A00000000000000000001102, A00000000000000000001202, A00000000000000000001302,);
+			buildRules = ();
+			dependencies = (A00000000000000000000702,);
+			fileSystemSynchronizedGroups = (A00000000000000000000402,);
+			name = GBFToolUITests;
+			productName = GBFToolUITests;
+			productReference = A00000000000000000000502;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A00000000000000000002002 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 0.2.4;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFToolUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = GBFTool;
+			};
+			name = Debug;
+		};
+		A00000000000000000002102 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 0.2.4;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFToolUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = GBFTool;
+			};
+			name = Release;
+		};
+		A00000000000000000002202 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A00000000000000000002002, A00000000000000000002102,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = A00000000000000000000100;
+}

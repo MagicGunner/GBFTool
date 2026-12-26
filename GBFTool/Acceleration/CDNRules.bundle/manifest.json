@@ -1,0 +1,27 @@
+{
+  "name": "GBFTool CDN",
+  "description": "Local image and audio caching for GBFTool.",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": [
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://game.granbluefantasy.jp/*",
+    "https://prd-game-a-granbluefantasy.akamaized.net/*",
+    "https://prd-game-a1-granbluefantasy.akamaized.net/*",
+    "https://prd-game-a2-granbluefantasy.akamaized.net/*",
+    "https://prd-game-a3-granbluefantasy.akamaized.net/*",
+    "https://prd-game-a4-granbluefantasy.akamaized.net/*",
+    "https://prd-game-a5-granbluefantasy.akamaized.net/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "assets",
+        "enabled": true,
+        "path": "assets.json"
+      }
+    ]
+  }
+}
