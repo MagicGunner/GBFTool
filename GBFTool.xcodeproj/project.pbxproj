@@ -120,8 +120,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
-				MARKETING_VERSION = 0.2.6;
+				CURRENT_PROJECT_VERSION = 8;
+				MARKETING_VERSION = 0.2.7;
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFTool;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -141,8 +141,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
-				MARKETING_VERSION = 0.2.6;
+				CURRENT_PROJECT_VERSION = 8;
+				MARKETING_VERSION = 0.2.7;
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFTool;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -222,8 +222,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
-				MARKETING_VERSION = 0.2.6;
+				CURRENT_PROJECT_VERSION = 8;
+				MARKETING_VERSION = 0.2.7;
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFToolTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -236,8 +236,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
-				MARKETING_VERSION = 0.2.6;
+				CURRENT_PROJECT_VERSION = 8;
+				MARKETING_VERSION = 0.2.7;
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFToolTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -310,8 +310,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
-				MARKETING_VERSION = 0.2.6;
+				CURRENT_PROJECT_VERSION = 8;
+				MARKETING_VERSION = 0.2.7;
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFToolUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -323,8 +323,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
-				MARKETING_VERSION = 0.2.6;
+				CURRENT_PROJECT_VERSION = 8;
+				MARKETING_VERSION = 0.2.7;
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = app.missblue.GBFToolUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";

@@ -31,7 +31,7 @@ struct Launcher: View {
         let shortcuts = bookmarks.items.filter(\.showsInBar)
         Group {
             if let game {
-                GameBrowser(session: game, bookmarks: shortcuts, onClose: { self.game = nil },
+                GameBrowser(session: game, bookmarks: shortcuts, move: bookmarks.moveShortcut, onClose: { self.game = nil },
                             onCache: { sheet = .cache }, onBookmarks: { sheet = .bookmarks })
             } else {
                 HomeView(cache: cache, bookmarks: shortcuts, play: play, sheet: $sheet)

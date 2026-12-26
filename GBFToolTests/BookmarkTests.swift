@@ -2,6 +2,42 @@ import XCTest
 @testable import GBFTool
 
 final class BookmarkTests: XCTestCase {
+    func testTrackClampsDragAndPreservesRelativePosition() {
+        let track = BarTrack(available: 450, thickness: 48, count: 3)
+        XCTAssertEqual(track.length, 202)
+        XCTAssertEqual(track.offset(fraction: 0, translation: -60), 0)
+        XCTAssertEqual(track.offset(fraction: 1, translation: 100), 248)
+        let fraction = track.offset(fraction: 1, translation: -124) / track.travel
+        let resized = BarTrack(available: 650, thickness: 60, count: 3)
+        XCTAssertEqual(resized.offset(fraction: fraction, translation: 0), 200)
+    }
+
+    func testFullTrackCannotMoveAndEmptyTrackFitsHandle() {
+        let crowded = BarTrack(available: 306, thickness: 56, count: 30)
+        XCTAssertEqual(crowded.length, 306)
+        XCTAssertEqual(crowded.travel, 0)
+        XCTAssertEqual(crowded.offset(fraction: 1, translation: 50), 0)
+        XCTAssertEqual(BarTrack(available: 306, thickness: 56, count: 0).length, 56)
+    }
+
+    @MainActor
+    func testMoveShortcutsLeavesHiddenBookmarksInPlaceAndPersists() throws {
+        let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = BookmarkStore(file: file)
+        store.save(route: "guild", name: "骑空团")
+        store.togglePin(store.items[1])
+        let original = store.items
+        store.moveShortcut(from: 0, to: 2)
+        XCTAssertEqual(store.items, [original[2], original[1], original[3], original[0]])
+        let restored = BookmarkStore(file: file)
+        XCTAssertEqual(restored.items, store.items)
+        restored.moveShortcut(from: 2, to: 0)
+        restored.moveShortcut(from: 0, to: 3)
+        restored.moveShortcut(from: -1, to: 0)
+        XCTAssertEqual(restored.items, original)
+    }
+
     func testSingleCharacterShortcuts() {
         XCTAssertEqual(GameBookmark.initial.map(\.shortcut), ["主", "救", "奖"])
         XCTAssertEqual(GameBookmark(route: "quest/assist", name: "协力").shortcut, "协")

@@ -170,6 +170,19 @@ final class BookmarkStore: ObservableObject {
         persist(result)
     }
 
+    // Only rearrange occupied shortcut slots. Hidden bookmarks keep their list indices.
+    func moveShortcut(from source: Int, to destination: Int) {
+        let slots = items.indices.filter { items[$0].showsInBar }
+        guard slots.indices.contains(source), slots.indices.contains(destination),
+              source != destination else { return }
+        var visible = slots.map { items[$0] }
+        let moved = visible.remove(at: source)
+        visible.insert(moved, at: destination)
+        var result = items
+        for (index, item) in zip(slots, visible) { result[index] = item }
+        persist(result)
+    }
+
     private func persist(_ result: [GameBookmark]) {
         do {
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(),

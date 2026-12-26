@@ -4,11 +4,14 @@ import WebKit
 struct GameBrowser: View {
     @ObservedObject var session: GameSession
     let bookmarks: [GameBookmark]
+    let move: (Int, Int) -> Void
     let onClose: () -> Void
     let onCache: () -> Void
     let onBookmarks: () -> Void
     @Environment(\.openURL) private var openURL
     @AppStorage(GameBarPosition.storageKey) private var position: GameBarPosition = .right
+    @State private var lifted: String?
+    @State private var showingMenu = false
     @State private var confirmClose = false
 
     var body: some View {
@@ -30,6 +33,17 @@ struct GameBrowser: View {
                             .buttonStyle(.borderedProminent)
                     }
                     .background(Color(uiColor: .systemBackground))
+                }
+            }
+            .overlay {
+                if let lifted {
+                    Text(lifted)
+                        .font(.headline)
+                        .lineLimit(2)
+                        .padding(.horizontal, 18).padding(.vertical, 12)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+                        .padding()
+                        .allowsHitTesting(false)
                 }
             }
             .overlay(alignment: .top) {
@@ -73,49 +87,84 @@ struct GameBrowser: View {
     }
 
     private var gameBar: some View {
-        BookmarkBar(items: session.hasPopup ? [] : bookmarks,
-                    currentRoute: session.bookmarkRoute, position: position, open: session.openBookmark) {
-            Menu {
-                Section {
-                    Button("后退", systemImage: "chevron.left") { session.current.goBack() }
-                        .disabled(!session.canGoBack)
-                        .accessibilityIdentifier("back")
-                    Button("前进", systemImage: "chevron.right") { session.current.goForward() }
-                        .disabled(!session.canGoForward)
-                        .accessibilityIdentifier("forward")
-                    Button(session.loading ? "停止" : "刷新",
-                           systemImage: session.loading ? "xmark.circle" : "arrow.clockwise") {
-                        if session.loading { session.current.stopLoading() } else { session.current.reload() }
+        GameShortcutBar(items: session.hasPopup ? [] : bookmarks,
+                        currentRoute: session.bookmarkRoute, position: position, open: session.openBookmark,
+                        move: move, lifted: $lifted, showingMenu: $showingMenu) {
+            ScrollView {
+                VStack(spacing: 0) {
+                    if !session.host.isEmpty {
+                        Text(session.host).font(.footnote).foregroundStyle(.secondary)
+                            .lineLimit(2).padding(.bottom, 8)
                     }
-                    .accessibilityIdentifier("refresh")
-                } header: {
-                    if !session.host.isEmpty { Text(session.host) }
-                }
-                Section {
-                    Button("管理书签", systemImage: "bookmark", action: onBookmarks)
+                    HStack(spacing: 12) {
+                        navigationButton("后退", "chevron.left", "back") { session.current.goBack() }
+                            .disabled(!session.canGoBack)
+                        navigationButton("前进", "chevron.right", "forward") { session.current.goForward() }
+                            .disabled(!session.canGoForward)
+                        navigationButton(session.loading ? "停止" : "刷新",
+                                         session.loading ? "xmark" : "arrow.clockwise", "refresh") {
+                            if session.loading { session.current.stopLoading() } else { session.current.reload() }
+                        }
+                    }
+                    .padding(.bottom, 10)
+                    Divider()
+                    menuButton("管理书签", "bookmark", "browserBookmarks", action: onBookmarks)
                         .disabled(session.hasPopup)
-                        .accessibilityIdentifier("browserBookmarks")
-                    GameBarPicker()
-                    Button("资源缓存", systemImage: session.accelerationActive ? "bolt.fill" : "externaldrive",
-                           action: onCache)
-                        .accessibilityIdentifier("browserCache")
-                }
-                Section {
-                    Button(session.hasPopup ? "关闭弹窗" : "返回起始页",
-                           systemImage: session.hasPopup ? "xmark" : "house") {
+                    menuButton("资源缓存", session.accelerationActive ? "bolt.fill" : "externaldrive",
+                               "browserCache", action: onCache)
+                    Divider()
+                    HStack {
+                        Text("菜单栏位置")
+                        Spacer()
+                        GameBarPicker().labelsHidden()
+                    }
+                    .frame(minHeight: 44)
+                    GameBarSlider()
+                    Divider().padding(.top, 8)
+                    menuButton(session.hasPopup ? "关闭弹窗" : "返回起始页",
+                               session.hasPopup ? "xmark" : "house", "home") {
                         if session.hasPopup { session.closePopup() } else { confirmClose = true }
                     }
-                    .accessibilityIdentifier("home")
                 }
-            } label: {
-                Image(systemName: "ellipsis")
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .contentShape(Circle())
+                .padding(.horizontal, 18)
+                .padding(.vertical, 14)
             }
-            .menuOrder(.fixed)
-            .accessibilityLabel("更多")
-            .accessibilityIdentifier("browserMenu")
+            .scrollBounceBehavior(.basedOnSize)
+            .frame(width: 266, height: 368)
         }
+        .id(position)
+        .onChange(of: position) {
+            lifted = nil
+            showingMenu = false
+        }
+    }
+
+    private func navigationButton(_ title: String, _ icon: String, _ id: String,
+                                  action: @escaping () -> Void) -> some View {
+        Button {
+            showingMenu = false
+            action()
+        } label: {
+            Image(systemName: icon)
+                .font(.headline)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(.quaternary, in: Capsule())
+        }
+        .accessibilityLabel(title)
+        .accessibilityIdentifier(id)
+    }
+
+    private func menuButton(_ title: String, _ icon: String, _ id: String,
+                            action: @escaping () -> Void) -> some View {
+        Button {
+            showingMenu = false
+            action()
+        } label: {
+            Label(title, systemImage: icon)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .accessibilityIdentifier(id)
     }
 }
 

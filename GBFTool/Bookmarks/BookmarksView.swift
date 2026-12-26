@@ -16,7 +16,12 @@ struct BookmarksView: View {
             List {
                 if currentURL != nil && !sorting { currentPage }
                 if !sorting {
-                    Section { GameBarPicker() }
+                    Section {
+                        GameBarPicker()
+                        GameBarSlider()
+                    } footer: {
+                        Text("在游戏页长按「…」沿边拖动菜单栏，长按书签拖动排序。")
+                    }
                 }
                 if store.items.isEmpty {
                     ContentUnavailableView("暂无书签", systemImage: "bookmark",
