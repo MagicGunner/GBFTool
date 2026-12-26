@@ -3,6 +3,7 @@ import SwiftUI
 struct BookmarkBar<Accessory: View>: View {
     let items: [GameBookmark]
     var currentRoute: String? = nil
+    var compact = false
     var accessoryEdge: HorizontalEdge = .trailing
     let open: (URL) -> Void
     @ViewBuilder let accessory: () -> Accessory
@@ -10,13 +11,14 @@ struct BookmarkBar<Accessory: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .headline) private var scaledHeight: CGFloat = 44
     private var height: CGFloat { min(60, max(44, scaledHeight)) }
+    private var inset: CGFloat { compact ? 0 : 4 }
 
     var body: some View {
         HStack(spacing: 12) {
             if accessoryEdge == .leading { control }
             if !items.isEmpty {
                 shortcuts
-                    .padding(4)
+                    .padding(inset)
                     .backgroundSurface()
             } else {
                 Spacer(minLength: 0)
@@ -25,13 +27,13 @@ struct BookmarkBar<Accessory: View>: View {
         }
         .frame(maxWidth: 560)
         .padding(.horizontal, 16)
-        .padding(.vertical, 6)
+        .padding(.vertical, compact ? 2 : 6)
     }
 
     private var control: some View {
         accessory()
             .font(.system(size: 20, weight: .semibold))
-            .frame(width: height + 8, height: height + 8)
+            .frame(width: height + 2 * inset, height: height + 2 * inset)
             .backgroundSurface()
     }
 
@@ -76,6 +78,7 @@ struct BookmarkBar<Accessory: View>: View {
                 .background {
                     if selected {
                         Capsule().fill(Color.ocean.gradient)
+                            .padding(.vertical, compact ? 3 : 0)
                             .padding(.horizontal, 2)
                             .frame(maxWidth: 86)
                     }

@@ -1,4 +1,5 @@
 import Combine
+import UIKit
 import WebKit
 
 /// Only user-initiated page navigation and passive CDN caching. Never replay game API requests.
@@ -21,7 +22,11 @@ final class GameSession: NSObject, ObservableObject, WKNavigationDelegate, WKUID
     @Published private(set) var current: WKWebView
     @Published private(set) var host = ""
     @Published private(set) var bookmarkRoute: String?
-    @Published private(set) var loading = false
+    @Published private(set) var loading = false {
+        didSet {
+            if !loading { endPullRefresh() }
+        }
+    }
     @Published private(set) var progress = 0.0
     @Published private(set) var canGoBack = false
     @Published private(set) var canGoForward = false
@@ -50,10 +55,31 @@ final class GameSession: NSObject, ObservableObject, WKNavigationDelegate, WKUID
         main = page
         current = page
         super.init()
+        let refresh = UIRefreshControl()
+        refresh.addTarget(self, action: #selector(pullToRefresh), for: .valueChanged)
+        page.scrollView.alwaysBounceVertical = true
+        page.scrollView.refreshControl = refresh
         display(page)
     }
 
+    @objc private func pullToRefresh() {
+        guard current === main, !main.isLoading, notice == nil, failure == nil,
+              let url = main.url, url.host == NavigationPolicy.homeURL.host,
+              NavigationPolicy.decide(url) == .allow else {
+            endPullRefresh()
+            return
+        }
+        if main.reload() == nil { endPullRefresh() }
+    }
+
+    private func endPullRefresh() {
+        if let refresh = main.scrollView.refreshControl, refresh.isRefreshing {
+            refresh.endRefreshing()
+        }
+    }
+
     private func display(_ page: WKWebView) {
+        endPullRefresh()
         observers.removeAll()
         failure = nil
         current = page
@@ -119,6 +145,7 @@ final class GameSession: NSObject, ObservableObject, WKNavigationDelegate, WKUID
     }
 
     func finish() {
+        endPullRefresh()
         setup?.cancel()
         if case .website(_, _, let answer, _) = notice { answer(false) }
         notice = nil
@@ -192,7 +219,10 @@ final class GameSession: NSObject, ObservableObject, WKNavigationDelegate, WKUID
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-        if webView === current { failure = "网页进程已停止，请重新打开游戏官网。" }
+        if webView === current {
+            endPullRefresh()
+            failure = "网页进程已停止，请重新打开游戏官网。"
+        }
     }
 
     func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,

@@ -12,21 +12,6 @@ struct GameBrowser: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 5) {
-                Image(systemName: "globe")
-                Text(session.host.isEmpty ? "正在打开网页…" : session.host)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .accessibilityIdentifier("host")
-            }
-            .font(.footnote.weight(.medium))
-            .foregroundStyle(.secondary)
-            .frame(maxWidth: .infinity, minHeight: 32)
-            .overlay(alignment: .bottom) {
-                if session.loading {
-                    ProgressView(value: session.progress).progressViewStyle(.linear)
-                }
-            }
             ZStack {
                 WebPage(page: session.main)
                 if session.hasPopup {
@@ -44,8 +29,16 @@ struct GameBrowser: View {
                     .background(Color(uiColor: .systemBackground))
                 }
             }
+            .overlay(alignment: .top) {
+                if session.loading {
+                    ProgressView(value: session.progress)
+                        .progressViewStyle(.linear)
+                        .allowsHitTesting(false)
+                }
+            }
             BookmarkBar(items: session.hasPopup ? [] : bookmarks,
-                        currentRoute: session.bookmarkRoute, accessoryEdge: .leading, open: session.openBookmark) {
+                        currentRoute: session.bookmarkRoute, compact: true,
+                        accessoryEdge: .leading, open: session.openBookmark) {
                 Menu {
                     Section {
                         Button("后退", systemImage: "chevron.left") { session.current.goBack() }
@@ -59,6 +52,8 @@ struct GameBrowser: View {
                             if session.loading { session.current.stopLoading() } else { session.current.reload() }
                         }
                         .accessibilityIdentifier("refresh")
+                    } header: {
+                        if !session.host.isEmpty { Text(session.host) }
                     }
                     Section {
                         Button("管理书签", systemImage: "bookmark", action: onBookmarks)

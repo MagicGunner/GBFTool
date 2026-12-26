@@ -2,7 +2,7 @@
 
 SwiftUI + WKWebView 构建的非官方[碧蓝幻想日版](https://game.granbluefantasy.jp/)浏览器。为常去的游戏页面设置单字书签，在设备上复用符合条件的图片和音频，减少重复下载。
 
-**[下载 v0.2.4 源码](https://github.com/MagicGunner/GBFTool/releases/tag/v0.2.4)** · [更新记录](CHANGELOG.md) · [许可证](LICENSE) · [参考项目与致谢](NOTICE.md)
+**[下载当前源码](https://github.com/MagicGunner/GBFTool/archive/refs/heads/main.zip)** · [历史发布](https://github.com/MagicGunner/GBFTool/releases) · [更新记录](CHANGELOG.md) · [许可证](LICENSE) · [参考项目与致谢](NOTICE.md)
 
 <p align="center">
   <img src="docs/home.png" width="29%" alt="起始页与单字快捷书签">
@@ -24,10 +24,10 @@ SwiftUI + WKWebView 构建的非官方[碧蓝幻想日版](https://game.granblue
 
 ### 1. 获取源码
 
-从 Releases 下载并解压 **Source code (zip)**，或在终端执行以下命令。
+下载并解压上方的当前源码 ZIP，或在终端执行以下命令。
 
 ```sh
-git clone --branch v0.2.4 https://github.com/MagicGunner/GBFTool.git
+git clone https://github.com/MagicGunner/GBFTool.git
 cd GBFTool
 open GBFTool.xcodeproj
 ```
@@ -46,7 +46,7 @@ open GBFTool.xcodeproj
 
 ### 3. 第一次使用
 
-1. 点「进入游戏」，在顶部核对当前域名。账号验证由游戏站和登录平台网页完成。
+1. 点「进入游戏」，需要核对当前域名时打开左下角「…」，在菜单顶部查看。账号验证由游戏站和登录平台网页完成。
 2. 需要查看缓存时，点游戏页左下角 **「…」→「资源缓存」**，查看「当前网页」状态。下拉可刷新统计。
 3. 需要返回起始页时，点 **「…」→「返回起始页」→「关闭网页」**。关闭网页不会主动退出游戏账号。
 
@@ -61,6 +61,7 @@ open GBFTool.xcodeproj
 | 找不到收藏按钮 | 起始页没有当前游戏地址。已收藏时显示「已收藏，编辑名称」。排序期间请先点「结束排序」。登录弹窗、外站、敏感路径、查询参数或不支持的页面无法收藏 |
 | 识别与切换 | 自定义书签显示名称的首个字符。长按查看完整名称，左右滑动查看更多。页面地址匹配书签时高亮 |
 | 整理底栏 | 点管理列表中的图钉显示或隐藏，点铅笔改名，点「排序」后拖动，左滑删除。旧版已保存的默认「编队」可重新固定 |
+| 下拉刷新 | 在游戏主站网页顶部向下拉，出现刷新指示后松手。加载期间不会重复刷新。登录弹窗和第三方站点不启用该手势，仍可使用菜单操作 |
 | 浏览网页 | 左下角「…」还提供后退、前进、刷新或停止、资源缓存和返回起始页。弹窗打开时隐藏快捷书签，可在菜单中关闭弹窗 |
 
 书签仅保存到本机。支持的地址采用 `https://game.granbluefantasy.jp/#mypage` 这类形式，具体规则见 [BookmarkStore.swift](GBFTool/Bookmarks/BookmarkStore.swift)。目前没有手动输入任意 URL 的入口。
@@ -89,7 +90,7 @@ iOS 18.4 及以上默认开启「本地素材加速」。开关在下一次进�
 ## 隐私与故障排查
 
 - **登录和支付**　网页使用 WebKit 的持久化网站数据。应用不提供代登录、抓取密码或导出 Cookie 功能。业务 API、脚本、登录和支付请求由 WebKit 处理，不进入独立素材缓存。网页本身仍可能加载第三方资源。
-- **Mobage 跳转受阻**　检查顶部显示的域名。[导航规则](GBFTool/Browser/NavigationPolicy.swift)只允许指定 HTTPS 站点和登录域名在应用内打开。外部链接需用户主动点击并确认，未知自动跳转可能被阻止。无法完成登录时可使用官方支持的浏览器。不要在 Issue 中粘贴完整登录链接。
+- **Mobage 跳转受阻**　检查左下角「…」菜单顶部显示的域名。[导航规则](GBFTool/Browser/NavigationPolicy.swift)只允许指定 HTTPS 站点和登录域名在应用内打开。外部链接需用户主动点击并确认，未知自动跳转可能被阻止。无法完成登录时可使用官方支持的浏览器。不要在 Issue 中粘贴完整登录链接。
 - **图片缺失、声音异常**　打开「资源缓存」，关闭「本地素材加速」，返回起始页再进入。必要时清除缓存后重试。CDN 域名、文件格式或站点规则变化都可能影响效果。
 - **清理和退出**　「清除网页缓存」清除独立素材缓存及 WebKit 内存、磁盘 HTTP 缓存，保留书签、Cookie 和网站存储。退出账号请使用游戏网站的退出功能。
 - **与 UU 等网络加速器配合**　GBFTool 没有接入第三方加速器，不能确认其他 App 的加速规则是否覆盖本应用。独立缓存的命中次数只反映本机资源复用。
@@ -111,7 +112,7 @@ xcodebuild -project GBFTool.xcodeproj -scheme GBFTool \
   -parallel-testing-enabled NO test
 ```
 
-v0.2.4 在 Xcode 26.6、iOS 26.5 模拟器上通过 23 项单元测试和 1 项本地界面测试。默认测试无需登录游戏，未覆盖所有真实账号、支付或网络环境。iOS 26 的系统玻璃效果需要相应编译器和运行环境，较早版本使用系统材质。
+v0.2.5 在 Xcode 26.6、iOS 26.5 模拟器上通过 25 项单元测试和 1 项本地界面测试。默认测试无需登录游戏，未覆盖所有真实账号、支付或网络环境。iOS 26 的系统玻璃效果需要相应编译器和运行环境，较早版本使用系统材质。
 
 欢迎通过 [Issues](https://github.com/MagicGunner/GBFTool/issues) 提交复现步骤、机型、系统版本、应用版本及缓存开关状态。请先去除账号、设备标识、请求参数、Cookie、验证码和签名信息。修改缓存规则时，请同步核对声明式规则、Swift 校验和对应测试。
 
