@@ -15,9 +15,12 @@ struct BookmarksView: View {
         NavigationStack {
             List {
                 if currentURL != nil && !sorting { currentPage }
+                if !sorting {
+                    Section { GameBarPicker() }
+                }
                 if store.items.isEmpty {
                     ContentUnavailableView("暂无书签", systemImage: "bookmark",
-                        description: Text("在游戏底栏点「…」，选择「管理书签」即可收藏常用页面。"))
+                        description: Text("在游戏菜单栏点「…」，选择「管理书签」即可收藏常用页面。"))
                 } else {
                     Section {
                         ForEach(store.items) { item in
@@ -26,7 +29,7 @@ struct BookmarksView: View {
                         .onDelete(perform: store.delete)
                         .onMove(perform: store.move)
                     } footer: {
-                        Text(sorting ? "拖动右侧手柄调整顺序。" : "轻点图钉可在底栏显示或隐藏书签，向左滑动可删除。")
+                        Text(sorting ? "拖动右侧手柄调整顺序。" : "轻点图钉可在菜单栏显示或隐藏书签，向左滑动可删除。")
                     }
                 }
             }
@@ -51,7 +54,7 @@ struct BookmarksView: View {
                     .disabled(!(1...48).contains(name.trimmingCharacters(in: .whitespacesAndNewlines).count))
                 Button("取消", role: .cancel) {}
             } message: {
-                Text("#\(route)\n名称最多 48 个字。")
+                Text("\(GameBookmark.displayPath(route))\n名称最多 48 个字。")
             }
             .alert("书签", isPresented: Binding(get: { store.errorMessage != nil },
                                               set: { if !$0 { store.errorMessage = nil } })) {
@@ -68,17 +71,17 @@ struct BookmarksView: View {
             let existing = store.items.first { $0.route == path }
             Section {
                 Button {
-                    edit(existing ?? GameBookmark(route: path, name: String(path.prefix(48))))
+                    edit(existing ?? GameBookmark(route: path, name: GameBookmark.suggestedName(path)))
                 } label: {
                     Label(existing == nil ? "收藏当前页" : "已收藏，编辑名称",
                           systemImage: existing == nil ? "bookmark" : "bookmark.fill")
                 }
                 .accessibilityIdentifier("bookmarkCurrent")
             } footer: {
-                Text("#\(path)")
+                Text(GameBookmark.displayPath(path))
             }
         } else {
-            Text("仅可收藏游戏主站的常用页面。登录、支付和带查询参数的链接不会保存。")
+            Text("此页面无法收藏。登录、支付、含敏感信息的链接及外部网站不会保存。")
                 .font(.subheadline).foregroundStyle(.secondary)
         }
     }
@@ -99,7 +102,7 @@ struct BookmarksView: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(item.name).foregroundStyle(.primary)
-                        Text("#\(item.route)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        Text(GameBookmark.displayPath(item.route)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     }
                     Spacer()
                 }
@@ -114,7 +117,7 @@ struct BookmarksView: View {
                         .frame(width: 44, height: 44)
                 }
                 .buttonStyle(.borderless)
-                .accessibilityLabel(item.showsInBar ? "从底栏隐藏\(item.name)" : "在底栏显示\(item.name)")
+                .accessibilityLabel(item.showsInBar ? "从菜单栏隐藏\(item.name)" : "在菜单栏显示\(item.name)")
                 .accessibilityIdentifier("pin.\(item.route)")
                 Button { edit(item) } label: {
                     Image(systemName: "pencil").frame(width: 44, height: 44)

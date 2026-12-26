@@ -8,10 +8,13 @@ struct GameBrowser: View {
     let onCache: () -> Void
     let onBookmarks: () -> Void
     @Environment(\.openURL) private var openURL
+    @AppStorage(GameBarPosition.storageKey) private var position: GameBarPosition = .right
     @State private var confirmClose = false
 
     var body: some View {
-        VStack(spacing: 0) {
+        let layout = position.vertical ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+        layout {
+            if position.beforePage { gameBar }
             ZStack {
                 WebPage(page: session.main)
                 if session.hasPopup {
@@ -36,49 +39,7 @@ struct GameBrowser: View {
                         .allowsHitTesting(false)
                 }
             }
-            BookmarkBar(items: session.hasPopup ? [] : bookmarks,
-                        currentRoute: session.bookmarkRoute, compact: true,
-                        accessoryEdge: .leading, open: session.openBookmark) {
-                Menu {
-                    Section {
-                        Button("后退", systemImage: "chevron.left") { session.current.goBack() }
-                            .disabled(!session.canGoBack)
-                            .accessibilityIdentifier("back")
-                        Button("前进", systemImage: "chevron.right") { session.current.goForward() }
-                            .disabled(!session.canGoForward)
-                            .accessibilityIdentifier("forward")
-                        Button(session.loading ? "停止" : "刷新",
-                               systemImage: session.loading ? "xmark.circle" : "arrow.clockwise") {
-                            if session.loading { session.current.stopLoading() } else { session.current.reload() }
-                        }
-                        .accessibilityIdentifier("refresh")
-                    } header: {
-                        if !session.host.isEmpty { Text(session.host) }
-                    }
-                    Section {
-                        Button("管理书签", systemImage: "bookmark", action: onBookmarks)
-                            .disabled(session.hasPopup)
-                            .accessibilityIdentifier("browserBookmarks")
-                        Button("资源缓存", systemImage: session.accelerationActive ? "bolt.fill" : "externaldrive",
-                               action: onCache)
-                            .accessibilityIdentifier("browserCache")
-                    }
-                    Section {
-                        Button(session.hasPopup ? "关闭弹窗" : "返回起始页",
-                               systemImage: session.hasPopup ? "xmark" : "house") {
-                            if session.hasPopup { session.closePopup() } else { confirmClose = true }
-                        }
-                        .accessibilityIdentifier("home")
-                    }
-                } label: {
-                    Image(systemName: "ellipsis")
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .contentShape(Circle())
-                }
-                .menuOrder(.fixed)
-                .accessibilityLabel("更多")
-                .accessibilityIdentifier("browserMenu")
-            }
+            if !position.beforePage { gameBar }
         }
         .background(Color(uiColor: .systemBackground))
         .onAppear { session.start() }
@@ -111,6 +72,51 @@ struct GameBrowser: View {
         }
     }
 
+    private var gameBar: some View {
+        BookmarkBar(items: session.hasPopup ? [] : bookmarks,
+                    currentRoute: session.bookmarkRoute, position: position, open: session.openBookmark) {
+            Menu {
+                Section {
+                    Button("后退", systemImage: "chevron.left") { session.current.goBack() }
+                        .disabled(!session.canGoBack)
+                        .accessibilityIdentifier("back")
+                    Button("前进", systemImage: "chevron.right") { session.current.goForward() }
+                        .disabled(!session.canGoForward)
+                        .accessibilityIdentifier("forward")
+                    Button(session.loading ? "停止" : "刷新",
+                           systemImage: session.loading ? "xmark.circle" : "arrow.clockwise") {
+                        if session.loading { session.current.stopLoading() } else { session.current.reload() }
+                    }
+                    .accessibilityIdentifier("refresh")
+                } header: {
+                    if !session.host.isEmpty { Text(session.host) }
+                }
+                Section {
+                    Button("管理书签", systemImage: "bookmark", action: onBookmarks)
+                        .disabled(session.hasPopup)
+                        .accessibilityIdentifier("browserBookmarks")
+                    GameBarPicker()
+                    Button("资源缓存", systemImage: session.accelerationActive ? "bolt.fill" : "externaldrive",
+                           action: onCache)
+                        .accessibilityIdentifier("browserCache")
+                }
+                Section {
+                    Button(session.hasPopup ? "关闭弹窗" : "返回起始页",
+                           systemImage: session.hasPopup ? "xmark" : "house") {
+                        if session.hasPopup { session.closePopup() } else { confirmClose = true }
+                    }
+                    .accessibilityIdentifier("home")
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .contentShape(Circle())
+            }
+            .menuOrder(.fixed)
+            .accessibilityLabel("更多")
+            .accessibilityIdentifier("browserMenu")
+        }
+    }
 }
 
 private struct WebPage: UIViewRepresentable {

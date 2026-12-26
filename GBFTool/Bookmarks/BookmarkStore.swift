@@ -24,36 +24,99 @@ struct GameBookmark: Codable, Identifiable, Equatable {
         GameBookmark(route: "quest/assist/unclaimed", name: "未领取奖励")
     ]
 
-    // Store only a known game section and its route, never a full URL or query.
-    private static let sections: Set<String> = [
-        "mypage", "quest", "party", "coopraid", "trial_battle", "arcarum", "arcarum2",
-        "arcarum3", "event", "guild", "list", "item", "container", "enhancement",
-        "evolution", "present", "setting", "casino", "friend"
+    // Keep the legacy key for /#fragment bookmarks so their order and pins survive updates.
+    static func route(for url: URL) -> String? {
+        guard NavigationPolicy.decide(url) == .allow,
+              let parts = URLComponents(url: url, resolvingAgainstBaseURL: true),
+              let host = parts.encodedHost?.lowercased(),
+              let mainHost = NavigationPolicy.homeURL.host,
+              host == mainHost || host.hasSuffix("." + mainHost) ||
+                ["granbluefantasy.jp", "www.granbluefantasy.jp", "gbf.game.mbga.jp"].contains(host),
+              url.absoluteString.utf8.count <= 8192 else { return nil }
+
+        let path = parts.percentEncodedPath.isEmpty ? "/" : parts.percentEncodedPath
+        let fragment = parts.percentEncodedFragment
+        let query = parts.percentEncodedQuery
+        let suffix = path + (query.map { "?" + $0 } ?? "") + (fragment.map { "#" + $0 } ?? "")
+        guard isSafe(suffix) else { return nil }
+
+        if host != mainHost {
+            guard isSafe(host) else { return nil }
+            return "https://" + host + suffix
+        }
+        if path == "/", query == nil, let fragment, !fragment.isEmpty, !fragment.hasPrefix("/") {
+            return fragment
+        }
+        return suffix
+    }
+
+    private static let blocked: Set<String> = [
+        "login", "logout", "signin", "signout", "oauth", "auth", "authorize",
+        "authorization", "authenticate", "authentication", "sso", "account",
+        "password", "passwd", "session", "sessionid", "sid", "token", "accesstoken",
+        "refreshtoken", "idtoken", "code", "sig", "nonce", "jwt", "credential", "secret", "signature",
+        "callback", "redirect", "redirecturi", "transfer", "otp", "csrf", "xsrf", "bearer", "apikey",
+        "payment", "pay", "paywall", "purchase", "buy", "checkout", "billing",
+        "charge", "recharge", "settlement", "creditcard", "paypal", "mobacoin", "payjp",
+        "決済", "支払い", "購入", "ログイン", "登录", "登陆", "支付", "充值"
     ]
 
-    static func isAllowed(_ route: String) -> Bool {
-        guard route.utf8.count <= 160, let first = route.split(separator: "/").first,
-              sections.contains(String(first)),
-              route.wholeMatch(of: #/[a-z0-9_-]{1,32}(/[a-z0-9_-]{1,32}){0,10}/?/#) != nil
+    // Inspect decoded components without changing the encoded address used for navigation.
+    private static func isSafe(_ value: String) -> Bool {
+        var decoded = value
+        for _ in 0..<3 {
+            guard decoded.contains("%") else { break }
+            guard let next = decoded.removingPercentEncoding else { return false }
+            decoded = next
+        }
+        guard !decoded.contains("%"), !decoded.contains("//"), !decoded.contains("\\"),
+              !decoded.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { return false }
-        return !["login", "logout", "account", "auth", "token", "session", "password",
-                 "pay", "purchase", "checkout", "redirect", "callback", "transfer"]
-            .contains(where: route.contains)
+
+        let normalized = decoded.precomposedStringWithCompatibilityMapping.lowercased()
+        for part in normalized.split(whereSeparator: { "/?#&=;".contains($0) }) {
+            if part == "." || part == ".." { return false }
+            let words = part.split(whereSeparator: { !$0.isLetter && !$0.isNumber })
+            let key = words.joined()
+            if ["loginbonus", "login_bonus", "login-bonus"].contains(part) { continue }
+            if blocked.contains(key) || words.contains(where: { blocked.contains(String($0)) }) ||
+                ["login", "signin", "logout", "payment", "purchase", "checkout", "billing",
+                 "oauth", "authorize", "password", "redirect", "callback"].contains(where: key.hasPrefix) ||
+                key.hasSuffix("token") || key.hasSuffix("sessionid") || key.hasSuffix("password") { return false }
+        }
+        return true
     }
 
-    static func route(for url: URL) -> String? {
-        guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: true),
-              NavigationPolicy.decide(url) == .allow,
-              parts.encodedHost?.lowercased() == NavigationPolicy.homeURL.host,
-              parts.percentEncodedPath == "/" || parts.percentEncodedPath.isEmpty,
-              parts.query == nil, let route = parts.percentEncodedFragment,
-              isAllowed(route) else { return nil }
-        return route
+    private static func resolve(_ route: String) -> URL? {
+        guard !route.isEmpty, route.utf8.count <= 8192 else { return nil }
+        let address: String
+        if route.hasPrefix("https://") {
+            address = route
+        } else if route.hasPrefix("/") {
+            address = String(NavigationPolicy.homeURL.absoluteString.dropLast()) + route
+        } else {
+            address = NavigationPolicy.homeURL.absoluteString + "#" + route
+        }
+        guard let url = URL(string: address, encodingInvalidCharacters: false),
+              Self.route(for: url) == route else { return nil }
+        return url
     }
 
-    var url: URL? {
-        guard Self.isAllowed(route) else { return nil }
-        return URL(string: NavigationPolicy.homeURL.absoluteString + "#" + route)
+    static func isAllowed(_ route: String) -> Bool { resolve(route) != nil }
+    var url: URL? { Self.resolve(route) }
+
+    static func displayPath(_ route: String) -> String {
+        let raw = route.hasPrefix("/") || route.hasPrefix("https://") ? route : "#" + route
+        let path = raw.split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false)
+            .map { $0.prefix { $0 != "?" } }.joined(separator: "#")
+        return path.removingPercentEncoding ?? path
+    }
+
+    static func suggestedName(_ route: String) -> String {
+        let path = displayPath(route)
+        if path == "/" { return "游戏首页" }
+        let last = path.split(whereSeparator: { "/#".contains($0) }).last
+        return String((last ?? "游戏页面").prefix(48))
     }
 }
 
